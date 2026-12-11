@@ -54,3 +54,8 @@ En esta práctica he desarrollado Logger externo mediante una tubería FIFO. De 
 Descripción:
 En esta práctica hemos tenido que desarrollar un bot autónomo, usando la memoria compartida( mmap). El bot se encarga de leer continuamente la posición de la pelota y envía ordenes de movimiento a la raqueta para poder defender de forma fluida. Cosa que no he terminado de conseguir, mi bot funciona pero no termina de defender del todo bien.
 
+## Práctica 4: Concurrencia
+
+En esta práctica he separado el juego del tenis en dos programas, **servidor** y **cliente**, que se comunican mediante tuberías FIFO. El servidor calcula la física del juego y, en cada temporización, envía al cliente la posición de la pelota, las raquetas y los puntos. El cliente dibuja el juego y manda al servidor las teclas pulsadas (incluidas las órdenes del bot) por una segunda FIFO en sentido contrario. El servidor recibe esas teclas en un hilo (`pthread`) independiente. El logger se comunica con el servidor y el bot con el cliente.
+
+
